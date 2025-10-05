@@ -1,0 +1,42 @@
+Useful commands for Resume Template Service
+==========================================
+
+1. Create a virtual environment in the project root (Windows PowerShell):
+   python -m venv .venv
+
+2. Activate the virtual environment:
+   .\.venv\Scripts\Activate.ps1
+
+3. Upgrade pip (optional but recommended):
+   pip install --upgrade pip
+
+4. Install backend dependencies:
+   pip install fastapi uvicorn[standard] python-multipart docxtpl mammoth docx2pdf pydantic-settings
+
+5. Change into the backend directory:
+   cd backend
+
+6. Run the API with auto-reload during development (serves built frontend if present):
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+7. (Optional) Build frontend assets (served automatically after build):
+   cd frontend
+   npm install
+   npm run build
+   cd ..
+
+8. Verify the service is up (in a different terminal window):
+   curl http://127.0.0.1:8000/api/health
+
+9. Example preview request (assumes template already uploaded and JSON in data.json):
+   curl -X POST http://127.0.0.1:8000/api/preview -H "Content-Type: application/json" -d @data.json
+
+10. Export rendered DOCX:
+    curl -X POST http://127.0.0.1:8000/api/export/docx -H "Content-Type: application/json" -d @data.json --output result.docx
+
+11. Export rendered PDF:
+    curl -X POST http://127.0.0.1:8000/api/export/pdf -H "Content-Type: application/json" -d @data.json --output result.pdf
+
+12. Deactivate the virtual environment when finished:
+    deactivate
+
